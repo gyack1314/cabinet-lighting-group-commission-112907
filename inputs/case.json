@@ -1,0 +1,220 @@
+{
+  "lights": {
+    "L": {
+      "modes": [
+        0,
+        1,
+        2
+      ]
+    },
+    "R": {
+      "modes": [
+        0,
+        1
+      ]
+    },
+    "X": {
+      "modes": [
+        0,
+        1
+      ]
+    }
+  },
+  "panels": {
+    "owner": [
+      "L",
+      "R"
+    ],
+    "study": [
+      "X"
+    ]
+  },
+  "routes": [
+    {
+      "id": "together",
+      "leads": {
+        "o1": [
+          "L",
+          "R"
+        ],
+        "o3": [
+          "X"
+        ]
+      }
+    },
+    {
+      "id": "separate",
+      "leads": {
+        "o1": [
+          "L"
+        ],
+        "o2": [
+          "R"
+        ],
+        "o3": [
+          "X"
+        ]
+      }
+    }
+  ],
+  "result": [
+    {
+      "t": 1,
+      "out": "o1",
+      "level": 1,
+      "mount": 1,
+      "current": 8,
+      "ambient": "changed",
+      "seen": {
+        "L": {
+          "type": "contact",
+          "value": 1
+        },
+        "R": {
+          "type": "ambient",
+          "value": 1
+        }
+      }
+    },
+    {
+      "t": 3,
+      "out": "o1",
+      "level": 1,
+      "mount": 1,
+      "current": 8,
+      "ambient": "steady",
+      "seen": {
+        "L": {
+          "type": "contact",
+          "value": 1
+        },
+        "R": {
+          "type": "contact",
+          "value": 1
+        }
+      }
+    },
+    {
+      "t": 8,
+      "out": "o2",
+      "level": 1,
+      "mount": 2,
+      "current": 4,
+      "ambient": "steady",
+      "seen": {
+        "L": {
+          "type": "contact",
+          "value": 0
+        },
+        "R": {
+          "type": "contact",
+          "value": 1
+        }
+      }
+    },
+    {
+      "t": 8,
+      "out": "o1",
+      "level": 2,
+      "mount": 2,
+      "current": 6,
+      "ambient": "steady",
+      "seen": {
+        "L": {
+          "type": "contact",
+          "value": 2
+        },
+        "R": {
+          "type": "contact",
+          "value": 0
+        }
+      }
+    },
+    {
+      "t": 6,
+      "out": "o3",
+      "level": 1,
+      "mount": 1,
+      "current": 4,
+      "ambient": "steady",
+      "seen": {
+        "X": {
+          "type": "contact",
+          "value": 1
+        }
+      }
+    }
+  ],
+  "scenes": {
+    "read": {
+      "L": 2,
+      "R": 0
+    },
+    "all": {
+      "L": 1,
+      "R": 1
+    },
+    "study": {
+      "X": 1
+    }
+  },
+  "actions": [
+    [
+      "offer",
+      "all"
+    ],
+    [
+      "writeAck",
+      "owner",
+      "all",
+      3
+    ],
+    [
+      "lightAck",
+      "owner",
+      "all",
+      4
+    ],
+    [
+      "handover",
+      "owner",
+      5
+    ],
+    [
+      "requestTrial",
+      "read",
+      6
+    ],
+    [
+      "openTrialWindow",
+      "owner",
+      7,
+      9
+    ],
+    [
+      "rewire",
+      "R",
+      2,
+      8
+    ],
+    [
+      "try",
+      "read",
+      8
+    ],
+    [
+      "lightAck",
+      "owner",
+      "read",
+      8
+    ],
+    [
+      "offer",
+      "study"
+    ]
+  ],
+  "control": {
+    "independent": "study",
+    "replayMount": 1
+  }
+}
