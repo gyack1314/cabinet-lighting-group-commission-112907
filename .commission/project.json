@@ -1,0 +1,704 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-02T12:33:59.727Z",
+  "updatedAt": "2026-12-02T12:33:59.733Z",
+  "lights": {
+    "L": {
+      "modes": [
+        0,
+        1,
+        2
+      ]
+    },
+    "R": {
+      "modes": [
+        0,
+        1
+      ]
+    },
+    "X": {
+      "modes": [
+        0,
+        1
+      ]
+    }
+  },
+  "panels": {
+    "owner": [
+      "L",
+      "R"
+    ],
+    "study": [
+      "X"
+    ]
+  },
+  "scenes": {
+    "read": {
+      "L": 2,
+      "R": 0
+    },
+    "all": {
+      "L": 1,
+      "R": 1
+    },
+    "study": {
+      "X": 1
+    }
+  },
+  "routes": [
+    {
+      "id": "together",
+      "leads": {
+        "o1": [
+          "L",
+          "R"
+        ],
+        "o3": [
+          "X"
+        ]
+      }
+    },
+    {
+      "id": "separate",
+      "leads": {
+        "o1": [
+          "L"
+        ],
+        "o2": [
+          "R"
+        ],
+        "o3": [
+          "X"
+        ]
+      }
+    }
+  ],
+  "result": [
+    {
+      "id": "obs-1",
+      "t": 1,
+      "out": "o1",
+      "level": 1,
+      "mount": 1,
+      "current": 8,
+      "ambient": "changed",
+      "seen": {
+        "L": {
+          "type": "contact",
+          "value": 1
+        },
+        "R": {
+          "type": "ambient",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "obs-2",
+      "t": 3,
+      "out": "o1",
+      "level": 1,
+      "mount": 1,
+      "current": 8,
+      "ambient": "steady",
+      "seen": {
+        "L": {
+          "type": "contact",
+          "value": 1
+        },
+        "R": {
+          "type": "contact",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "obs-3",
+      "t": 8,
+      "out": "o2",
+      "level": 1,
+      "mount": 2,
+      "current": 4,
+      "ambient": "steady",
+      "seen": {
+        "L": {
+          "type": "contact",
+          "value": 0
+        },
+        "R": {
+          "type": "contact",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "obs-4",
+      "t": 8,
+      "out": "o1",
+      "level": 2,
+      "mount": 2,
+      "current": 6,
+      "ambient": "steady",
+      "seen": {
+        "L": {
+          "type": "contact",
+          "value": 2
+        },
+        "R": {
+          "type": "contact",
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "obs-5",
+      "t": 6,
+      "out": "o3",
+      "level": 1,
+      "mount": 1,
+      "current": 4,
+      "ambient": "steady",
+      "seen": {
+        "X": {
+          "type": "contact",
+          "value": 1
+        }
+      }
+    }
+  ],
+  "control": {
+    "independent": "study",
+    "replayMount": 1
+  },
+  "actions": [
+    [
+      "offer",
+      "all"
+    ],
+    [
+      "writeAck",
+      "owner",
+      "all",
+      3
+    ],
+    [
+      "lightAck",
+      "owner",
+      "all",
+      4
+    ],
+    [
+      "handover",
+      "owner",
+      5
+    ],
+    [
+      "requestTrial",
+      "read",
+      6
+    ],
+    [
+      "openTrialWindow",
+      "owner",
+      7,
+      9
+    ],
+    [
+      "rewire",
+      "R",
+      2,
+      8
+    ],
+    [
+      "try",
+      "read",
+      8
+    ],
+    [
+      "lightAck",
+      "owner",
+      "read",
+      8
+    ],
+    [
+      "offer",
+      "study"
+    ]
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "kind": "offer",
+      "t": null,
+      "raw": [
+        "offer",
+        "all"
+      ],
+      "panel": "owner",
+      "scene": "all",
+      "keyId": "owner::all"
+    },
+    {
+      "seq": 2,
+      "kind": "writeAck",
+      "t": 3,
+      "raw": [
+        "writeAck",
+        "owner",
+        "all",
+        3
+      ],
+      "panel": "owner",
+      "scene": "all",
+      "keyId": "owner::all",
+      "note": "写入回执不是亮态证据"
+    },
+    {
+      "seq": 3,
+      "kind": "lightAck",
+      "t": 4,
+      "raw": [
+        "lightAck",
+        "owner",
+        "all",
+        4
+      ],
+      "panel": "owner",
+      "scene": "all",
+      "keyId": "owner::all",
+      "verified": true,
+      "matchedObservationIds": [
+        "obs-2"
+      ]
+    },
+    {
+      "seq": 4,
+      "kind": "handover",
+      "t": 5,
+      "raw": [
+        "handover",
+        "owner",
+        5
+      ],
+      "id": "handover-1",
+      "panel": "owner",
+      "sceneScope": null,
+      "keys": [
+        "owner::all"
+      ],
+      "rejected": []
+    },
+    {
+      "seq": 5,
+      "kind": "requestTrial",
+      "t": 6,
+      "raw": [
+        "requestTrial",
+        "read",
+        6
+      ],
+      "panel": "owner",
+      "scene": "read",
+      "keyId": "owner::read",
+      "trial": {
+        "allowed": false,
+        "violations": []
+      }
+    },
+    {
+      "seq": 6,
+      "kind": "openTrialWindow",
+      "t": 9,
+      "raw": [
+        "openTrialWindow",
+        "owner",
+        7,
+        9
+      ],
+      "window": {
+        "id": "window-1",
+        "panel": "owner",
+        "start": 7,
+        "end": 9,
+        "seq": 6
+      }
+    },
+    {
+      "seq": 7,
+      "kind": "rewire",
+      "t": 8,
+      "raw": [
+        "rewire",
+        "R",
+        2,
+        8
+      ],
+      "rewire": {
+        "light": "R",
+        "mount": 2,
+        "t": 8,
+        "seq": 7
+      },
+      "note": "换线开启新的共同装配代次，只改变实际供电关系"
+    },
+    {
+      "seq": 8,
+      "kind": "try",
+      "t": 8,
+      "raw": [
+        "try",
+        "read",
+        8
+      ],
+      "panel": "owner",
+      "scene": "read",
+      "keyId": "owner::read",
+      "allowed": true,
+      "violations": [],
+      "commands": {
+        "o1": 2,
+        "o2": 0
+      },
+      "evidenceMatches": [
+        "obs-4"
+      ]
+    },
+    {
+      "seq": 9,
+      "kind": "lightAck",
+      "t": 8,
+      "raw": [
+        "lightAck",
+        "owner",
+        "read",
+        8
+      ],
+      "panel": "owner",
+      "scene": "read",
+      "keyId": "owner::read",
+      "verified": true,
+      "matchedObservationIds": [
+        "obs-4"
+      ]
+    },
+    {
+      "seq": 10,
+      "kind": "offer",
+      "t": null,
+      "raw": [
+        "offer",
+        "study"
+      ],
+      "panel": "study",
+      "scene": "study",
+      "keyId": "study::study"
+    }
+  ],
+  "keys": {
+    "owner::all": {
+      "panel": "owner",
+      "scene": "all",
+      "offered": {
+        "t": null,
+        "seq": 1
+      },
+      "writeAck": {
+        "t": 3,
+        "seq": 2
+      },
+      "lightAck": {
+        "t": 4,
+        "seq": 3,
+        "mount": 1,
+        "routeId": "together",
+        "matched": [
+          {
+            "observationId": "obs-2",
+            "t": 3,
+            "mount": 1,
+            "compatibleWithRoute": true
+          }
+        ],
+        "verified": true,
+        "target": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      "handover": {
+        "t": 5,
+        "seq": 4,
+        "scope": "panel"
+      },
+      "trials": [],
+      "history": [
+        {
+          "t": null,
+          "type": "offer",
+          "detail": "App 提供按键场景 all（面板 owner）"
+        },
+        {
+          "t": 3,
+          "type": "writeAck",
+          "detail": "面板 owner 的按键「all」写入回执（仅表示面板已收，不等于现场亮态）"
+        },
+        {
+          "t": 4,
+          "type": "lightAck",
+          "detail": "现场实际亮态确认，匹配设备记录 obs-2；其中与代次 1 已证连线 together 兼容：obs-2"
+        },
+        {
+          "t": 5,
+          "type": "handover",
+          "detail": "面板 owner 的按键「all」完成签字交还（写入回执与实际亮态齐备）"
+        }
+      ]
+    },
+    "owner::read": {
+      "panel": "owner",
+      "scene": "read",
+      "offered": null,
+      "writeAck": null,
+      "lightAck": {
+        "t": 8,
+        "seq": 9,
+        "mount": 2,
+        "routeId": "separate",
+        "matched": [
+          {
+            "observationId": "obs-4",
+            "t": 8,
+            "mount": 2,
+            "compatibleWithRoute": true
+          }
+        ],
+        "verified": true,
+        "target": {
+          "L": 2,
+          "R": 0
+        }
+      },
+      "handover": null,
+      "trials": [
+        {
+          "at": 8,
+          "allowed": true,
+          "commands": {
+            "o1": 2,
+            "o2": 0
+          },
+          "energized": [
+            "L"
+          ],
+          "violations": [],
+          "evidenceMatches": [
+            "obs-4"
+          ],
+          "seq": 8
+        }
+      ],
+      "history": [
+        {
+          "t": 6,
+          "type": "requestTrial",
+          "detail": "申请逐键试亮场景 read"
+        },
+        {
+          "t": 8,
+          "type": "try",
+          "detail": "试亮 read：命令 {\"o1\":2,\"o2\":0}；安全检查通过（窗口 window-1）；匹配记录 obs-4"
+        },
+        {
+          "t": 8,
+          "type": "lightAck",
+          "detail": "现场实际亮态确认，匹配设备记录 obs-4；其中与代次 2 已证连线 separate 兼容：obs-4"
+        }
+      ],
+      "lastPlan": {
+        "at": 6,
+        "allowed": false,
+        "violations": 0
+      }
+    },
+    "study::study": {
+      "panel": "study",
+      "scene": "study",
+      "offered": {
+        "t": null,
+        "seq": 10
+      },
+      "writeAck": null,
+      "lightAck": null,
+      "handover": null,
+      "trials": [],
+      "history": [
+        {
+          "t": null,
+          "type": "offer",
+          "detail": "App 提供按键场景 study（面板 study）"
+        }
+      ]
+    }
+  },
+  "handovers": [
+    {
+      "id": "handover-1",
+      "seq": 4,
+      "t": 5,
+      "panel": "owner",
+      "sceneScope": null,
+      "keys": [
+        "owner::all"
+      ],
+      "rejected": []
+    }
+  ],
+  "windows": [
+    {
+      "id": "window-1",
+      "panel": "owner",
+      "start": 7,
+      "end": 9,
+      "seq": 6
+    }
+  ],
+  "mounts": [
+    {
+      "mount": 1,
+      "light": null,
+      "t": null,
+      "seq": 0,
+      "seed": true
+    },
+    {
+      "light": "R",
+      "mount": 2,
+      "t": 8,
+      "seq": 7
+    }
+  ],
+  "feedback": [],
+  "conflicts": [
+    {
+      "id": "conflict-owner-read@mount1",
+      "panel": "owner",
+      "scene": "read",
+      "target": {
+        "L": 2,
+        "R": 0
+      },
+      "mount": 1,
+      "routeId": "together",
+      "demand": "shared-lead-differential",
+      "universallyImpossible": false,
+      "sources": [
+        {
+          "kind": "wiring-topology",
+          "routeId": "together",
+          "mount": 1,
+          "leads": {
+            "o1": [
+              "L",
+              "R"
+            ],
+            "o3": [
+              "X"
+            ]
+          },
+          "outputs": [
+            "o1"
+          ],
+          "evidenceRefs": [
+            "obs-1",
+            "obs-2"
+          ],
+          "statement": "代次 1 的试亮记录证明候选连线 together 站得住：o1 共用 [L, R]（返回线/共用输出 sameLeads）"
+        },
+        {
+          "kind": "scene-demand",
+          "panel": "owner",
+          "scene": "read",
+          "target": {
+            "L": 2,
+            "R": 0
+          },
+          "statement": "原按键场景 read 要求 L=2、R=0"
+        },
+        {
+          "kind": "constraint",
+          "conflictType": "shared-lead-differential",
+          "detail": "输出 o1 共用同一根供电/返回线，却被要求同时给出 L=2、R=0；单端一次只有一个档位，一格亮另一格暗在此连线下不可能",
+          "type": "shared-lead-differential",
+          "routeId": "together",
+          "out": "o1",
+          "members": [
+            {
+              "light": "L",
+              "target": 2
+            },
+            {
+              "light": "R",
+              "target": 0
+            }
+          ],
+          "levels": [
+            2,
+            0
+          ]
+        }
+      ],
+      "degraded": [
+        {
+          "id": "degraded-scene-all",
+          "kind": "existing-scene",
+          "scene": "all",
+          "target": {
+            "L": 1,
+            "R": 1
+          },
+          "commands": {
+            "o1": 1
+          },
+          "evidenceRefs": [
+            "obs-2"
+          ],
+          "label": "改用已验证场景「all」（L=1 / R=1）"
+        },
+        {
+          "id": "degraded-off",
+          "kind": "off",
+          "scene": null,
+          "target": {
+            "L": 0,
+            "R": 0
+          },
+          "commands": {
+            "o1": 0
+          },
+          "evidenceRefs": [],
+          "label": "降级为整格全关（L=0/R=0，o1=0），可作为停止/收尾键"
+        }
+      ],
+      "resolution": {
+        "mount": 2,
+        "routeId": "separate",
+        "commands": {
+          "o1": 2,
+          "o2": 0
+        },
+        "evidenceRefs": [
+          "obs-3",
+          "obs-4"
+        ],
+        "isolationRefs": [
+          "obs-3",
+          "obs-4"
+        ],
+        "statement": "换线后代次 2 由单端分别试亮确认 separate（o1→[L]；o2→[R]；o3→[X]），原场景恢复可交付"
+      },
+      "retained": true,
+      "conclusion": "代次 1 的已证连线无法实现该场景；需保留冲突来源与降级选项，后续换线已给出解决路径"
+    }
+  ],
+  "clock": 9
+}

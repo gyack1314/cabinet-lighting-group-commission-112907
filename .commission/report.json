@@ -1,0 +1,1306 @@
+{
+  "meta": {
+    "tool": "cabinet-lighting-commission",
+    "version": "1.0.0",
+    "generatedAt": "2026-12-02T12:33:59.744Z",
+    "clock": 9,
+    "stateVersion": 1
+  },
+  "analysis": {
+    "currentMount": 2,
+    "historicalMount": 1,
+    "currentProvenRoute": "separate",
+    "historicalProvenRoute": "together",
+    "independentPanel": "study",
+    "generations": [
+      {
+        "mount": 1,
+        "observationIds": [
+          "obs-1",
+          "obs-2",
+          "obs-5"
+        ],
+        "survivingRoutes": [
+          "together"
+        ],
+        "provenRouteId": "together",
+        "ambiguous": false,
+        "noSurvivor": false,
+        "routes": [
+          {
+            "routeId": "together",
+            "survives": true,
+            "supportingObservationIds": [
+              "obs-1",
+              "obs-2",
+              "obs-5"
+            ],
+            "contradictionDetails": [],
+            "checks": [
+              {
+                "observationId": "obs-1",
+                "t": 1,
+                "out": "o1",
+                "level": 1,
+                "consistent": true,
+                "contradictions": [],
+                "findings": [
+                  {
+                    "channel": "sensor",
+                    "ok": true,
+                    "kind": "ambient-excluded",
+                    "light": "R",
+                    "detail": "R 的 ambient 读数(value=1)已排除：柜门/环境光变化下的 ambient 读数，属于光线偏差，不计入灯带亮态",
+                    "excluded": {
+                      "light": "R",
+                      "type": "ambient",
+                      "value": 1,
+                      "ambient": "changed",
+                      "reason": "柜门/环境光变化下的 ambient 读数，属于光线偏差，不计入灯带亮态"
+                    }
+                  },
+                  {
+                    "channel": "contact",
+                    "ok": true,
+                    "kind": "contact-match",
+                    "light": "L",
+                    "expected": 1,
+                    "observed": 1,
+                    "detail": "L 感光贴读数 1 与 together.o1@1 的预测一致"
+                  },
+                  {
+                    "channel": "current",
+                    "ok": true,
+                    "kind": "current-match",
+                    "expected": 8,
+                    "observed": 8,
+                    "expectedLoads": 2,
+                    "loadCountFromCurrent": 2,
+                    "detail": "电流 8 与 2 个受电段（每段 4）吻合"
+                  }
+                ]
+              },
+              {
+                "observationId": "obs-2",
+                "t": 3,
+                "out": "o1",
+                "level": 1,
+                "consistent": true,
+                "contradictions": [],
+                "findings": [
+                  {
+                    "channel": "contact",
+                    "ok": true,
+                    "kind": "contact-match",
+                    "light": "L",
+                    "expected": 1,
+                    "observed": 1,
+                    "detail": "L 感光贴读数 1 与 together.o1@1 的预测一致"
+                  },
+                  {
+                    "channel": "contact",
+                    "ok": true,
+                    "kind": "contact-match",
+                    "light": "R",
+                    "expected": 1,
+                    "observed": 1,
+                    "detail": "R 感光贴读数 1 与 together.o1@1 的预测一致"
+                  },
+                  {
+                    "channel": "current",
+                    "ok": true,
+                    "kind": "current-match",
+                    "expected": 8,
+                    "observed": 8,
+                    "expectedLoads": 2,
+                    "loadCountFromCurrent": 2,
+                    "detail": "电流 8 与 2 个受电段（每段 4）吻合"
+                  }
+                ]
+              },
+              {
+                "observationId": "obs-5",
+                "t": 6,
+                "out": "o3",
+                "level": 1,
+                "consistent": true,
+                "contradictions": [],
+                "findings": [
+                  {
+                    "channel": "contact",
+                    "ok": true,
+                    "kind": "contact-match",
+                    "light": "X",
+                    "expected": 1,
+                    "observed": 1,
+                    "detail": "X 感光贴读数 1 与 together.o3@1 的预测一致"
+                  },
+                  {
+                    "channel": "current",
+                    "ok": true,
+                    "kind": "current-match",
+                    "expected": 4,
+                    "observed": 4,
+                    "expectedLoads": 1,
+                    "loadCountFromCurrent": 1,
+                    "detail": "电流 4 与 1 个受电段（每段 4）吻合"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "routeId": "separate",
+            "survives": false,
+            "supportingObservationIds": [
+              "obs-5"
+            ],
+            "contradictionDetails": [
+              {
+                "observationId": "obs-1",
+                "detail": "电流 8 不等于候选连线预测 4（按 1 个 lead、每段 4 计）；电流反推带载段数 2"
+              },
+              {
+                "observationId": "obs-2",
+                "detail": "R 不在 separate.o1 的 lead 中，却读到 1，说明该输出实际带动了它"
+              },
+              {
+                "observationId": "obs-2",
+                "detail": "电流 8 不等于候选连线预测 4（按 1 个 lead、每段 4 计）；电流反推带载段数 2"
+              }
+            ],
+            "checks": [
+              {
+                "observationId": "obs-1",
+                "t": 1,
+                "out": "o1",
+                "level": 1,
+                "consistent": false,
+                "contradictions": [
+                  "电流 8 不等于候选连线预测 4（按 1 个 lead、每段 4 计）；电流反推带载段数 2"
+                ],
+                "findings": [
+                  {
+                    "channel": "sensor",
+                    "ok": true,
+                    "kind": "ambient-excluded",
+                    "light": "R",
+                    "detail": "R 的 ambient 读数(value=1)已排除：柜门/环境光变化下的 ambient 读数，属于光线偏差，不计入灯带亮态",
+                    "excluded": {
+                      "light": "R",
+                      "type": "ambient",
+                      "value": 1,
+                      "ambient": "changed",
+                      "reason": "柜门/环境光变化下的 ambient 读数，属于光线偏差，不计入灯带亮态"
+                    }
+                  },
+                  {
+                    "channel": "contact",
+                    "ok": true,
+                    "kind": "contact-match",
+                    "light": "L",
+                    "expected": 1,
+                    "observed": 1,
+                    "detail": "L 感光贴读数 1 与 separate.o1@1 的预测一致"
+                  },
+                  {
+                    "channel": "current",
+                    "ok": false,
+                    "kind": "current-mismatch",
+                    "expected": 4,
+                    "observed": 8,
+                    "expectedLoads": 1,
+                    "loadCountFromCurrent": 2,
+                    "detail": "电流 8 不等于候选连线预测 4（按 1 个 lead、每段 4 计）；电流反推带载段数 2"
+                  }
+                ]
+              },
+              {
+                "observationId": "obs-2",
+                "t": 3,
+                "out": "o1",
+                "level": 1,
+                "consistent": false,
+                "contradictions": [
+                  "R 不在 separate.o1 的 lead 中，却读到 1，说明该输出实际带动了它",
+                  "电流 8 不等于候选连线预测 4（按 1 个 lead、每段 4 计）；电流反推带载段数 2"
+                ],
+                "findings": [
+                  {
+                    "channel": "contact",
+                    "ok": true,
+                    "kind": "contact-match",
+                    "light": "L",
+                    "expected": 1,
+                    "observed": 1,
+                    "detail": "L 感光贴读数 1 与 separate.o1@1 的预测一致"
+                  },
+                  {
+                    "channel": "contact",
+                    "ok": false,
+                    "kind": "contact-unexpected-on",
+                    "light": "R",
+                    "expected": 0,
+                    "observed": 1,
+                    "detail": "R 不在 separate.o1 的 lead 中，却读到 1，说明该输出实际带动了它"
+                  },
+                  {
+                    "channel": "current",
+                    "ok": false,
+                    "kind": "current-mismatch",
+                    "expected": 4,
+                    "observed": 8,
+                    "expectedLoads": 1,
+                    "loadCountFromCurrent": 2,
+                    "detail": "电流 8 不等于候选连线预测 4（按 1 个 lead、每段 4 计）；电流反推带载段数 2"
+                  }
+                ]
+              },
+              {
+                "observationId": "obs-5",
+                "t": 6,
+                "out": "o3",
+                "level": 1,
+                "consistent": true,
+                "contradictions": [],
+                "findings": [
+                  {
+                    "channel": "contact",
+                    "ok": true,
+                    "kind": "contact-match",
+                    "light": "X",
+                    "expected": 1,
+                    "observed": 1,
+                    "detail": "X 感光贴读数 1 与 separate.o3@1 的预测一致"
+                  },
+                  {
+                    "channel": "current",
+                    "ok": true,
+                    "kind": "current-match",
+                    "expected": 4,
+                    "observed": 4,
+                    "expectedLoads": 1,
+                    "loadCountFromCurrent": 1,
+                    "detail": "电流 4 与 1 个受电段（每段 4）吻合"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "mount": 2,
+        "observationIds": [
+          "obs-3",
+          "obs-4"
+        ],
+        "survivingRoutes": [
+          "separate"
+        ],
+        "provenRouteId": "separate",
+        "ambiguous": false,
+        "noSurvivor": false,
+        "routes": [
+          {
+            "routeId": "together",
+            "survives": false,
+            "supportingObservationIds": [],
+            "contradictionDetails": [
+              {
+                "observationId": "obs-3",
+                "detail": "R 不在 together.o2 的 lead 中，却读到 1，说明该输出实际带动了它"
+              },
+              {
+                "observationId": "obs-3",
+                "detail": "电流 4 不等于候选连线预测 0（按 0 个 lead、每段 4 计）；电流反推带载段数 1"
+              },
+              {
+                "observationId": "obs-4",
+                "detail": "R 感光贴读数为 0，但候选连线 together 下 o1 应使其为 1"
+              },
+              {
+                "observationId": "obs-4",
+                "detail": "电流 6 不等于候选连线预测 12（按 2 个 lead、每段 6 计）；电流反推带载段数 1"
+              }
+            ],
+            "checks": [
+              {
+                "observationId": "obs-3",
+                "t": 8,
+                "out": "o2",
+                "level": 1,
+                "consistent": false,
+                "contradictions": [
+                  "R 不在 together.o2 的 lead 中，却读到 1，说明该输出实际带动了它",
+                  "电流 4 不等于候选连线预测 0（按 0 个 lead、每段 4 计）；电流反推带载段数 1"
+                ],
+                "findings": [
+                  {
+                    "channel": "contact",
+                    "ok": true,
+                    "kind": "contact-unaffected",
+                    "light": "L",
+                    "expected": 0,
+                    "observed": 0,
+                    "detail": "L 不在 together.o2 的 lead 中，读数 0（未受本端命令影响）"
+                  },
+                  {
+                    "channel": "contact",
+                    "ok": false,
+                    "kind": "contact-unexpected-on",
+                    "light": "R",
+                    "expected": 0,
+                    "observed": 1,
+                    "detail": "R 不在 together.o2 的 lead 中，却读到 1，说明该输出实际带动了它"
+                  },
+                  {
+                    "channel": "current",
+                    "ok": false,
+                    "kind": "current-mismatch",
+                    "expected": 0,
+                    "observed": 4,
+                    "expectedLoads": 0,
+                    "loadCountFromCurrent": 1,
+                    "detail": "电流 4 不等于候选连线预测 0（按 0 个 lead、每段 4 计）；电流反推带载段数 1"
+                  }
+                ]
+              },
+              {
+                "observationId": "obs-4",
+                "t": 8,
+                "out": "o1",
+                "level": 2,
+                "consistent": false,
+                "contradictions": [
+                  "R 感光贴读数为 0，但候选连线 together 下 o1 应使其为 1",
+                  "电流 6 不等于候选连线预测 12（按 2 个 lead、每段 6 计）；电流反推带载段数 1"
+                ],
+                "findings": [
+                  {
+                    "channel": "contact",
+                    "ok": true,
+                    "kind": "contact-match",
+                    "light": "L",
+                    "expected": 2,
+                    "observed": 2,
+                    "detail": "L 感光贴读数 2 与 together.o1@2 的预测一致"
+                  },
+                  {
+                    "channel": "contact",
+                    "ok": false,
+                    "kind": "contact-mismatch",
+                    "light": "R",
+                    "expected": 1,
+                    "observed": 0,
+                    "detail": "R 感光贴读数为 0，但候选连线 together 下 o1 应使其为 1"
+                  },
+                  {
+                    "channel": "current",
+                    "ok": false,
+                    "kind": "current-mismatch",
+                    "expected": 12,
+                    "observed": 6,
+                    "expectedLoads": 2,
+                    "loadCountFromCurrent": 1,
+                    "detail": "电流 6 不等于候选连线预测 12（按 2 个 lead、每段 6 计）；电流反推带载段数 1"
+                  },
+                  {
+                    "channel": "mode",
+                    "ok": false,
+                    "kind": "unsupported-command-level",
+                    "light": "R",
+                    "level": 2,
+                    "modes": [
+                      0,
+                      1
+                    ],
+                    "detail": "R 是仅支持 [0,1] 档的老灯带，命令档 2 不在其型号档位内"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "routeId": "separate",
+            "survives": true,
+            "supportingObservationIds": [
+              "obs-3",
+              "obs-4"
+            ],
+            "contradictionDetails": [],
+            "checks": [
+              {
+                "observationId": "obs-3",
+                "t": 8,
+                "out": "o2",
+                "level": 1,
+                "consistent": true,
+                "contradictions": [],
+                "findings": [
+                  {
+                    "channel": "contact",
+                    "ok": true,
+                    "kind": "contact-unaffected",
+                    "light": "L",
+                    "expected": 0,
+                    "observed": 0,
+                    "detail": "L 不在 separate.o2 的 lead 中，读数 0（未受本端命令影响）"
+                  },
+                  {
+                    "channel": "contact",
+                    "ok": true,
+                    "kind": "contact-match",
+                    "light": "R",
+                    "expected": 1,
+                    "observed": 1,
+                    "detail": "R 感光贴读数 1 与 separate.o2@1 的预测一致"
+                  },
+                  {
+                    "channel": "current",
+                    "ok": true,
+                    "kind": "current-match",
+                    "expected": 4,
+                    "observed": 4,
+                    "expectedLoads": 1,
+                    "loadCountFromCurrent": 1,
+                    "detail": "电流 4 与 1 个受电段（每段 4）吻合"
+                  }
+                ]
+              },
+              {
+                "observationId": "obs-4",
+                "t": 8,
+                "out": "o1",
+                "level": 2,
+                "consistent": true,
+                "contradictions": [],
+                "findings": [
+                  {
+                    "channel": "contact",
+                    "ok": true,
+                    "kind": "contact-match",
+                    "light": "L",
+                    "expected": 2,
+                    "observed": 2,
+                    "detail": "L 感光贴读数 2 与 separate.o1@2 的预测一致"
+                  },
+                  {
+                    "channel": "contact",
+                    "ok": true,
+                    "kind": "contact-unaffected",
+                    "light": "R",
+                    "expected": 0,
+                    "observed": 0,
+                    "detail": "R 不在 separate.o1 的 lead 中，读数 0（未受本端命令影响）"
+                  },
+                  {
+                    "channel": "current",
+                    "ok": true,
+                    "kind": "current-match",
+                    "expected": 6,
+                    "observed": 6,
+                    "expectedLoads": 1,
+                    "loadCountFromCurrent": 1,
+                    "detail": "电流 6 与 1 个受电段（每段 6）吻合"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ambientExclusions": [
+      {
+        "observationId": "obs-1",
+        "t": 1,
+        "out": "o1",
+        "light": "R",
+        "type": "ambient",
+        "value": 1,
+        "ambient": "changed",
+        "reason": "柜门/环境光变化下的 ambient 读数，属于光线偏差，不计入灯带亮态"
+      }
+    ],
+    "isolationTests": [
+      {
+        "mount": 1,
+        "routeId": "together",
+        "observationId": "obs-2",
+        "t": 3,
+        "out": "o1",
+        "level": 1,
+        "controlled": [
+          "L",
+          "R"
+        ],
+        "observedLevels": {
+          "L": 1,
+          "R": 1
+        },
+        "unaffected": [],
+        "current": 8,
+        "loadCount": 2,
+        "note": "单端 o1 试亮带动 L+R（共用输出的耦合表现，本身不证明隔离）"
+      },
+      {
+        "mount": 1,
+        "routeId": "together",
+        "observationId": "obs-5",
+        "t": 6,
+        "out": "o3",
+        "level": 1,
+        "controlled": [
+          "X"
+        ],
+        "observedLevels": {
+          "X": 1
+        },
+        "unaffected": [],
+        "current": 4,
+        "loadCount": 1,
+        "note": "单端 o3 试亮带动 X（共用输出的耦合表现，本身不证明隔离）"
+      },
+      {
+        "mount": 2,
+        "routeId": "separate",
+        "observationId": "obs-3",
+        "t": 8,
+        "out": "o2",
+        "level": 1,
+        "controlled": [
+          "R"
+        ],
+        "observedLevels": {
+          "R": 1
+        },
+        "unaffected": [
+          "L"
+        ],
+        "current": 4,
+        "loadCount": 1,
+        "note": "单端 o2 试亮只带动 R，L 保持 0，隔离端得到确认"
+      },
+      {
+        "mount": 2,
+        "routeId": "separate",
+        "observationId": "obs-4",
+        "t": 8,
+        "out": "o1",
+        "level": 2,
+        "controlled": [
+          "L"
+        ],
+        "observedLevels": {
+          "L": 2
+        },
+        "unaffected": [
+          "R"
+        ],
+        "current": 6,
+        "loadCount": 1,
+        "note": "单端 o1 试亮只带动 L，R 保持 0，隔离端得到确认"
+      }
+    ],
+    "contrastChecks": [
+      {
+        "panel": "owner",
+        "scenes": [
+          "read",
+          "all"
+        ],
+        "targets": [
+          {
+            "L": 2,
+            "R": 0
+          },
+          {
+            "L": 1,
+            "R": 1
+          }
+        ],
+        "requiredOutputs": [
+          "o1",
+          "o2"
+        ],
+        "currentRouteId": "separate",
+        "isolationConfirmed": true,
+        "isolationRefs": [
+          "obs-3",
+          "obs-4"
+        ],
+        "statement": "面板 owner 的场景 read 与 all 共同引用 L、R 且要求相反/不同档位；隔离端已由 obs-4、obs-3 确认，两路可以相反操作"
+      }
+    ]
+  },
+  "keys": [
+    {
+      "keyId": "owner::all",
+      "panel": "owner",
+      "scene": "all",
+      "target": {
+        "L": 1,
+        "R": 1
+      },
+      "status": "handed-over",
+      "engineering": {
+        "currentMount": 2,
+        "currentRouteId": "separate",
+        "isolationConfirmed": true,
+        "currentPlan": {
+          "feasible": true,
+          "commands": {
+            "o1": 1,
+            "o2": 1
+          },
+          "conflicts": []
+        },
+        "historicalMount": 1,
+        "historicalRouteId": "together",
+        "historicalPlan": {
+          "feasible": true,
+          "commands": {
+            "o1": 1
+          },
+          "conflicts": []
+        },
+        "routePlans": [
+          {
+            "routeId": "together",
+            "feasible": true,
+            "commands": {
+              "o1": 1
+            },
+            "conflictCount": 0
+          },
+          {
+            "routeId": "separate",
+            "feasible": true,
+            "commands": {
+              "o1": 1,
+              "o2": 1
+            },
+            "conflictCount": 0
+          }
+        ],
+        "evidence": [
+          {
+            "observationId": "obs-2",
+            "t": 3,
+            "mount": 1,
+            "compatibleWithCurrent": false,
+            "compatibleWithHistorical": true
+          }
+        ],
+        "engineeringDeliverable": true
+      },
+      "events": {
+        "offered": {
+          "t": null,
+          "seq": 1
+        },
+        "writeAck": {
+          "t": 3,
+          "seq": 2
+        },
+        "lightAck": {
+          "t": 4,
+          "verified": true,
+          "matched": [
+            {
+              "observationId": "obs-2",
+              "t": 3,
+              "mount": 1,
+              "compatibleWithRoute": true
+            }
+          ]
+        },
+        "handover": {
+          "t": 5,
+          "seq": 4,
+          "scope": "panel"
+        }
+      },
+      "trials": [],
+      "gate": {
+        "ok": true,
+        "blockers": [],
+        "mount": 1,
+        "routeId": "together"
+      },
+      "canHandover": false,
+      "blockers": [],
+      "delivered": true,
+      "history": [
+        {
+          "t": null,
+          "type": "offer",
+          "detail": "App 提供按键场景 all（面板 owner）"
+        },
+        {
+          "t": 3,
+          "type": "writeAck",
+          "detail": "面板 owner 的按键「all」写入回执（仅表示面板已收，不等于现场亮态）"
+        },
+        {
+          "t": 4,
+          "type": "lightAck",
+          "detail": "现场实际亮态确认，匹配设备记录 obs-2；其中与代次 1 已证连线 together 兼容：obs-2"
+        },
+        {
+          "t": 5,
+          "type": "handover",
+          "detail": "面板 owner 的按键「all」完成签字交还（写入回执与实际亮态齐备）"
+        }
+      ]
+    },
+    {
+      "keyId": "owner::read",
+      "panel": "owner",
+      "scene": "read",
+      "target": {
+        "L": 2,
+        "R": 0
+      },
+      "status": "light-confirmed",
+      "engineering": {
+        "currentMount": 2,
+        "currentRouteId": "separate",
+        "isolationConfirmed": true,
+        "currentPlan": {
+          "feasible": true,
+          "commands": {
+            "o1": 2,
+            "o2": 0
+          },
+          "conflicts": []
+        },
+        "historicalMount": 1,
+        "historicalRouteId": "together",
+        "historicalPlan": {
+          "feasible": false,
+          "commands": {},
+          "conflicts": [
+            {
+              "type": "shared-lead-differential",
+              "routeId": "together",
+              "out": "o1",
+              "members": [
+                {
+                  "light": "L",
+                  "target": 2
+                },
+                {
+                  "light": "R",
+                  "target": 0
+                }
+              ],
+              "levels": [
+                2,
+                0
+              ],
+              "detail": "输出 o1 共用同一根供电/返回线，却被要求同时给出 L=2、R=0；单端一次只有一个档位，一格亮另一格暗在此连线下不可能"
+            }
+          ]
+        },
+        "routePlans": [
+          {
+            "routeId": "together",
+            "feasible": false,
+            "commands": {},
+            "conflictCount": 1
+          },
+          {
+            "routeId": "separate",
+            "feasible": true,
+            "commands": {
+              "o1": 2,
+              "o2": 0
+            },
+            "conflictCount": 0
+          }
+        ],
+        "evidence": [
+          {
+            "observationId": "obs-4",
+            "t": 8,
+            "mount": 2,
+            "compatibleWithCurrent": true,
+            "compatibleWithHistorical": false
+          }
+        ],
+        "engineeringDeliverable": true
+      },
+      "events": {
+        "offered": null,
+        "writeAck": null,
+        "lightAck": {
+          "t": 8,
+          "verified": true,
+          "matched": [
+            {
+              "observationId": "obs-4",
+              "t": 8,
+              "mount": 2,
+              "compatibleWithRoute": true
+            }
+          ]
+        },
+        "handover": null
+      },
+      "trials": [
+        {
+          "at": 8,
+          "allowed": true,
+          "commands": {
+            "o1": 2,
+            "o2": 0
+          },
+          "energized": [
+            "L"
+          ],
+          "violations": [],
+          "evidenceMatches": [
+            "obs-4"
+          ],
+          "seq": 8
+        }
+      ],
+      "gate": {
+        "ok": false,
+        "blockers": [
+          {
+            "code": "missing-write-ack",
+            "message": "缺少按键写入回执 writeAck：面板 owner 尚未确认收到「read」按键"
+          }
+        ],
+        "mount": 2,
+        "routeId": "separate"
+      },
+      "canHandover": false,
+      "blockers": [
+        {
+          "code": "missing-write-ack",
+          "message": "缺少按键写入回执 writeAck：面板 owner 尚未确认收到「read」按键"
+        }
+      ],
+      "delivered": false,
+      "history": [
+        {
+          "t": 6,
+          "type": "requestTrial",
+          "detail": "申请逐键试亮场景 read"
+        },
+        {
+          "t": 8,
+          "type": "try",
+          "detail": "试亮 read：命令 {\"o1\":2,\"o2\":0}；安全检查通过（窗口 window-1）；匹配记录 obs-4"
+        },
+        {
+          "t": 8,
+          "type": "lightAck",
+          "detail": "现场实际亮态确认，匹配设备记录 obs-4；其中与代次 2 已证连线 separate 兼容：obs-4"
+        }
+      ]
+    },
+    {
+      "keyId": "study::study",
+      "panel": "study",
+      "scene": "study",
+      "target": {
+        "X": 1
+      },
+      "status": "offered",
+      "engineering": {
+        "currentMount": 2,
+        "currentRouteId": "separate",
+        "isolationConfirmed": true,
+        "currentPlan": {
+          "feasible": true,
+          "commands": {
+            "o3": 1
+          },
+          "conflicts": []
+        },
+        "historicalMount": 1,
+        "historicalRouteId": "together",
+        "historicalPlan": {
+          "feasible": true,
+          "commands": {
+            "o3": 1
+          },
+          "conflicts": []
+        },
+        "routePlans": [
+          {
+            "routeId": "together",
+            "feasible": true,
+            "commands": {
+              "o3": 1
+            },
+            "conflictCount": 0
+          },
+          {
+            "routeId": "separate",
+            "feasible": true,
+            "commands": {
+              "o3": 1
+            },
+            "conflictCount": 0
+          }
+        ],
+        "evidence": [
+          {
+            "observationId": "obs-5",
+            "t": 6,
+            "mount": 1,
+            "compatibleWithCurrent": true,
+            "compatibleWithHistorical": true
+          }
+        ],
+        "engineeringDeliverable": true
+      },
+      "events": {
+        "offered": {
+          "t": null,
+          "seq": 10
+        },
+        "writeAck": null,
+        "lightAck": null,
+        "handover": null
+      },
+      "trials": [],
+      "gate": {
+        "ok": false,
+        "blockers": [
+          {
+            "code": "missing-write-ack",
+            "message": "缺少按键写入回执 writeAck：面板 study 尚未确认收到「study」按键"
+          },
+          {
+            "code": "missing-light-ack",
+            "message": "缺少现场实际亮态确认 lightAck：写入回执只代表面板已收"
+          }
+        ],
+        "mount": 2,
+        "routeId": "separate"
+      },
+      "canHandover": false,
+      "blockers": [
+        {
+          "code": "missing-write-ack",
+          "message": "缺少按键写入回执 writeAck：面板 study 尚未确认收到「study」按键"
+        },
+        {
+          "code": "missing-light-ack",
+          "message": "缺少现场实际亮态确认 lightAck：写入回执只代表面板已收"
+        }
+      ],
+      "delivered": false,
+      "history": [
+        {
+          "t": null,
+          "type": "offer",
+          "detail": "App 提供按键场景 study（面板 study）"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "conflict-owner-read@mount1",
+      "panel": "owner",
+      "scene": "read",
+      "target": {
+        "L": 2,
+        "R": 0
+      },
+      "mount": 1,
+      "routeId": "together",
+      "demand": "shared-lead-differential",
+      "universallyImpossible": false,
+      "sources": [
+        {
+          "kind": "wiring-topology",
+          "routeId": "together",
+          "mount": 1,
+          "leads": {
+            "o1": [
+              "L",
+              "R"
+            ],
+            "o3": [
+              "X"
+            ]
+          },
+          "outputs": [
+            "o1"
+          ],
+          "evidenceRefs": [
+            "obs-1",
+            "obs-2"
+          ],
+          "statement": "代次 1 的试亮记录证明候选连线 together 站得住：o1 共用 [L, R]（返回线/共用输出 sameLeads）"
+        },
+        {
+          "kind": "scene-demand",
+          "panel": "owner",
+          "scene": "read",
+          "target": {
+            "L": 2,
+            "R": 0
+          },
+          "statement": "原按键场景 read 要求 L=2、R=0"
+        },
+        {
+          "kind": "constraint",
+          "conflictType": "shared-lead-differential",
+          "detail": "输出 o1 共用同一根供电/返回线，却被要求同时给出 L=2、R=0；单端一次只有一个档位，一格亮另一格暗在此连线下不可能",
+          "type": "shared-lead-differential",
+          "routeId": "together",
+          "out": "o1",
+          "members": [
+            {
+              "light": "L",
+              "target": 2
+            },
+            {
+              "light": "R",
+              "target": 0
+            }
+          ],
+          "levels": [
+            2,
+            0
+          ]
+        }
+      ],
+      "degraded": [
+        {
+          "id": "degraded-scene-all",
+          "kind": "existing-scene",
+          "scene": "all",
+          "target": {
+            "L": 1,
+            "R": 1
+          },
+          "commands": {
+            "o1": 1
+          },
+          "evidenceRefs": [
+            "obs-2"
+          ],
+          "label": "改用已验证场景「all」（L=1 / R=1）"
+        },
+        {
+          "id": "degraded-off",
+          "kind": "off",
+          "scene": null,
+          "target": {
+            "L": 0,
+            "R": 0
+          },
+          "commands": {
+            "o1": 0
+          },
+          "evidenceRefs": [],
+          "label": "降级为整格全关（L=0/R=0，o1=0），可作为停止/收尾键"
+        }
+      ],
+      "resolution": {
+        "mount": 2,
+        "routeId": "separate",
+        "commands": {
+          "o1": 2,
+          "o2": 0
+        },
+        "evidenceRefs": [
+          "obs-3",
+          "obs-4"
+        ],
+        "isolationRefs": [
+          "obs-3",
+          "obs-4"
+        ],
+        "statement": "换线后代次 2 由单端分别试亮确认 separate（o1→[L]；o2→[R]；o3→[X]），原场景恢复可交付"
+      },
+      "retained": true,
+      "conclusion": "代次 1 的已证连线无法实现该场景；需保留冲突来源与降级选项，后续换线已给出解决路径"
+    }
+  ],
+  "safety": {
+    "windows": [
+      {
+        "id": "window-1",
+        "panel": "owner",
+        "start": 7,
+        "end": 9,
+        "seq": 6
+      }
+    ],
+    "handovers": [
+      {
+        "id": "handover-1",
+        "seq": 4,
+        "t": 5,
+        "panel": "owner",
+        "sceneScope": null,
+        "keys": [
+          "owner::all"
+        ],
+        "rejected": []
+      }
+    ],
+    "trialChecks": [
+      {
+        "keyId": "owner::read",
+        "at": 8,
+        "allowed": true,
+        "commands": {
+          "o1": 2,
+          "o2": 0
+        },
+        "energized": [
+          "L"
+        ],
+        "violations": [],
+        "evidenceMatches": [
+          "obs-4"
+        ],
+        "seq": 8
+      }
+    ]
+  },
+  "feedback": [],
+  "timeline": [
+    {
+      "seq": 1,
+      "kind": "offer",
+      "t": null,
+      "panel": "owner",
+      "scene": "all",
+      "allowed": null,
+      "warning": null
+    },
+    {
+      "seq": 2,
+      "kind": "writeAck",
+      "t": 3,
+      "panel": "owner",
+      "scene": "all",
+      "allowed": null,
+      "warning": null
+    },
+    {
+      "seq": 3,
+      "kind": "lightAck",
+      "t": 4,
+      "panel": "owner",
+      "scene": "all",
+      "allowed": null,
+      "warning": null
+    },
+    {
+      "seq": 4,
+      "kind": "handover",
+      "t": 5,
+      "panel": "owner",
+      "scene": null,
+      "allowed": null,
+      "warning": null
+    },
+    {
+      "seq": 5,
+      "kind": "requestTrial",
+      "t": 6,
+      "panel": "owner",
+      "scene": "read",
+      "allowed": null,
+      "warning": null
+    },
+    {
+      "seq": 6,
+      "kind": "openTrialWindow",
+      "t": 9,
+      "panel": null,
+      "scene": null,
+      "allowed": null,
+      "warning": null
+    },
+    {
+      "seq": 7,
+      "kind": "rewire",
+      "t": 8,
+      "panel": null,
+      "scene": null,
+      "allowed": null,
+      "warning": null
+    },
+    {
+      "seq": 8,
+      "kind": "try",
+      "t": 8,
+      "panel": "owner",
+      "scene": "read",
+      "allowed": true,
+      "warning": null
+    },
+    {
+      "seq": 9,
+      "kind": "lightAck",
+      "t": 8,
+      "panel": "owner",
+      "scene": "read",
+      "allowed": null,
+      "warning": null
+    },
+    {
+      "seq": 10,
+      "kind": "offer",
+      "t": null,
+      "panel": "study",
+      "scene": "study",
+      "allowed": null,
+      "warning": null
+    }
+  ],
+  "delivery": {
+    "handedOver": [
+      "owner::all"
+    ],
+    "provenAwaitingPaperwork": [
+      {
+        "keyId": "owner::read",
+        "missing": [
+          "missing-write-ack"
+        ]
+      },
+      {
+        "keyId": "study::study",
+        "missing": [
+          "missing-write-ack",
+          "missing-light-ack"
+        ]
+      }
+    ],
+    "notReady": []
+  },
+  "nextActions": [
+    {
+      "keyId": "owner::read",
+      "command": "node commission.mjs write owner read --at 10",
+      "detail": "先把按键场景写入面板，取得 writeAck（仅代表面板已收）"
+    },
+    {
+      "keyId": "study::study",
+      "command": "node commission.mjs write study study --at 10",
+      "detail": "先把按键场景写入面板，取得 writeAck（仅代表面板已收）"
+    },
+    {
+      "keyId": "study::study",
+      "command": "node commission.mjs trial study --at 10 && node commission.mjs light study study --at 11",
+      "detail": "在当前连线下逐端试亮，用 contact 感光贴与电流确认实际亮态，再登记 lightAck"
+    }
+  ]
+}
